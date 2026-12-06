@@ -26,9 +26,16 @@ class Barrier(pygame.sprite.Sprite):
         """Erode the barrier at the impact point."""
         pass
 
+
     def is_solid_at(self, point):
-        """Check if the point contains part of the barrier."""
-        raise NotImplementedError
+        if not self.rect.collidepoint(point):
+            return False
+
+        x = point[0] - self.rect.x
+        y = point[1] - self.rect.y
+
+        return bool(self.mask.get_at((int(x), int(y))))
+
 
     def erase_overlap(self, rect):
         """Erase parts of the barrier overlapped by an invader."""
