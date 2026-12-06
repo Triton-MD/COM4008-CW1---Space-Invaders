@@ -22,9 +22,44 @@ def resolve(game):
     pass
 
 
+
 def bullets_vs_barriers(bullet_groups, barriers):
-    """Remove bullets that hit a barrier and erode the barrier at that point."""
-    pass
+    """Handle bullet impacts on the barriers."""
+
+    for group in bullet_groups:
+        for bullet in list(group):
+            for barrier in barriers:
+                overlap = barrier.rect.clip(bullet.rect)
+
+                if overlap.width == 0 or overlap.height == 0:
+                    continue
+
+                hit_point = None
+                from_above = bullet.owner == "invader"
+
+                rows = range(overlap.top, overlap.bottom)
+
+                if from_above:
+                    rows = reversed(rows)
+
+                for y in rows:
+                    for x in range(overlap.left, overlap.right):
+                        if barrier.is_solid_at((x, y)):
+                            hit_point = (x, y)
+                            break
+
+                    if hit_point is not None:
+                        break
+
+                if hit_point is not None:
+                    barrier.hit(hit_point, from_above)
+                    bullet.kill()
+
+                    if barrier.is_destroyed():
+                        barrier.kill()
+
+                    break
+
 
 
 def player_bullets_vs_invaders(player_bullets, fleet):
