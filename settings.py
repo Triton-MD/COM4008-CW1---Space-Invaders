@@ -46,9 +46,13 @@ PLAYER_LIVES = 3
 # TODO (R2): player speed, shot cooldown (seconds), max player bullets,
 # respawn delay, invulnerability time.
 
+
 # --- R3: Barriers -------------------------------------------------------
 BARRIER_COUNT = 4
-# TODO (R3): barrier size, vertical position, block/bite size.
+BARRIER_WIDTH = 32
+BARRIER_HEIGHT = 32
+BARRIER_Y = SCREEN_HEIGHT - 120
+BARRIER_BITE_SIZE = 4
 
 # --- Projectiles (shared) -----------------------------------------------
 # TODO: player bullet speed, invader bullet speed.
