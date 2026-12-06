@@ -1,5 +1,5 @@
-"""R3 - Destructible barrier system for Space Invaders.
 
-This package is responsible for creating, positioning
-and managing the four defensive barriers.
-"""
+"""R3 - Handles the four destructible barriers."""
+
+from .barrier import Barrier
+from .barrier_row import build_barriers
