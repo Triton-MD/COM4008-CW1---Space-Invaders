@@ -22,9 +22,25 @@ class Barrier(pygame.sprite.Sprite):
 
         self.mask = pygame.mask.from_surface(self.image)
 
+ 
     def hit(self, point, from_above):
-        """Erode the barrier at the impact point."""
-        pass
+        if not self.is_solid_at(point):
+            return
+
+        x = int(point[0] - self.rect.x)
+        y = int(point[1] - self.rect.y)
+
+        pygame.draw.circle(self.image, (0, 0, 0, 0), (x, y), 4)
+
+        if from_above:
+            y += 2
+        else:
+            y -= 2
+
+        pygame.draw.circle(self.image, (0, 0, 0, 0), (x, y), 3)
+
+        self.mask = pygame.mask.from_surface(self.image)
+
 
 
     def is_solid_at(self, point):
