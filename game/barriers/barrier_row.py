@@ -1,14 +1,19 @@
 
-"""Creates and spaces the four barriers (R3)."""
+"""Creates and spaces the barriers across the screen."""
 
 import pygame
+import settings
+
 from .barrier import Barrier
 
 
-def build_barriers(screen_width, y, count=4):
+def build_barriers(screen_width, y, count=settings.BARRIER_COUNT):
     barriers = pygame.sprite.Group()
 
-    barrier_width = 32
+    if count <= 0:
+        return barriers
+
+    barrier_width = settings.BARRIER_WIDTH
     gap = (screen_width - barrier_width * count) / (count + 1)
 
     for i in range(count):
