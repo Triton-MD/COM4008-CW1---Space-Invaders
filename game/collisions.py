@@ -66,7 +66,9 @@ def player_bullets_vs_invaders(player_bullets, fleet):
     """Kill hit invaders, tell the fleet, and return the points scored."""
     pass
 
-
+def invader_bullets_vs_player(enemy_bullets, player):
+    """If an invader bullet hits the player, call player.on_hit()."""
+    pass
 
 def invaders_vs_barriers(fleet, barriers):
     """Remove barrier sections overlapped by invaders."""
@@ -81,6 +83,3 @@ def invaders_vs_barriers(fleet, barriers):
 
 
 
-def invaders_vs_barriers(fleet, barriers):
-    """Erase the parts of barriers that invaders overlap."""
-    pass
