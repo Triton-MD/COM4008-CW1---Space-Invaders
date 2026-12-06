@@ -9,6 +9,7 @@ Asset names are lowercase with underscores and a frame number:
 """
 
 from pathlib import Path
+import pygame
 
 # Project root / assets, worked out from this file's location so it works
 # no matter where Python is started from.
@@ -17,14 +18,24 @@ IMAGES_DIR = ASSETS_DIR / "images"
 SOUNDS_DIR = ASSETS_DIR / "sounds"
 FONTS_DIR = ASSETS_DIR / "fonts"
 
+_image_cache: dict[str,pygame.Surface] = {} 
 
-def image(name):
+def image(name:str) -> pygame.Surface:
     """Return the pygame Surface for the named image, loading it on first use.
 
     TODO: search IMAGES_DIR for f"{name}.png", load with
     pygame.image.load(...).convert_alpha(), cache it in a dict.
     """
-    raise NotImplementedError
+    if name in _image_cache:
+        return _image_cache[name]
+
+    results = list(IMAGES_DIR.rglob(f"{name}.png")) # list of matching results / None if not found
+    
+    if not results:
+        raise FileNotFoundError
+        
+    _image_cache[name] = pygame.image.load(results[0]).convert_alpha() # store the result in cache and return
+    return _image_cache[name]
 
 
 def sound(name):

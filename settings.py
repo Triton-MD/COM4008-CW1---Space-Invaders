@@ -43,6 +43,14 @@ INVADER_POINTS = {0: 10, 1: 20, 2: 30}
 
 # --- R2: Player ---------------------------------------------------------
 PLAYER_LIVES = 3
+PLAYER_INV_TIME = 3 # seconds
+PLAYER_WIDTH = 32
+PLAYER_HEIGHT = 32
+PLAYER_START_X = (SCREEN_WIDTH-PLAYER_WIDTH)/2 # calculate centre coords (spawn point) with regards to plr width
+OFFSET_FROM_BOTTOM = 5 # bottom plr sprite edge and screen edge gap
+PLAYER_START_Y = (SCREEN_HEIGHT-PLAYER_HEIGHT)-OFFSET_FROM_BOTTOM
+PLAYER_SPEED = 150 # px/s
+
 # TODO (R2): player speed, shot cooldown (seconds), max player bullets,
 # respawn delay, invulnerability time.
 
@@ -52,3 +60,7 @@ BARRIER_COUNT = 4
 
 # --- Projectiles (shared) -----------------------------------------------
 # TODO: player bullet speed, invader bullet speed.
+BULLET_WIDTH = 4
+BULLET_HEIGHT = 12
+PLAYER_BULLET_SPEED = -500     # px/s (negative = moves up)
+INVADER_BULLET_SPEED = 260     # px/s (positive = moves down)
