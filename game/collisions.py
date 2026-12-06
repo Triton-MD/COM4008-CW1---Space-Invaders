@@ -67,9 +67,18 @@ def player_bullets_vs_invaders(player_bullets, fleet):
     pass
 
 
-def invader_bullets_vs_player(enemy_bullets, player):
-    """If an invader bullet hits the player, call player.on_hit()."""
-    pass
+
+def invaders_vs_barriers(fleet, barriers):
+    """Remove barrier sections overlapped by invaders."""
+
+    for invader in fleet.invaders:
+        for barrier in list(barriers):
+            if invader.rect.colliderect(barrier.rect):
+                barrier.erase_overlap(invader.rect)
+
+                if barrier.is_destroyed():
+                    barrier.kill()
+
 
 
 def invaders_vs_barriers(fleet, barriers):
