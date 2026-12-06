@@ -57,6 +57,7 @@ class Barrier(pygame.sprite.Sprite):
         """Erase parts of the barrier overlapped by an invader."""
         pass
 
+
     def is_destroyed(self):
-        """Check if the barrier is completely destroyed."""
-        raise NotImplementedError
+        return self.mask.count() == 0
+
