@@ -53,9 +53,19 @@ class Barrier(pygame.sprite.Sprite):
         return bool(self.mask.get_at((int(x), int(y))))
 
 
+
     def erase_overlap(self, rect):
-        """Erase parts of the barrier overlapped by an invader."""
-        pass
+        overlap = self.rect.clip(rect)
+
+        if overlap.width == 0 or overlap.height == 0:
+            return
+
+        overlap.x -= self.rect.x
+        overlap.y -= self.rect.y
+
+        self.image.fill((0, 0, 0, 0), overlap)
+        self.mask = pygame.mask.from_surface(self.image)
+
 
 
     def is_destroyed(self):
