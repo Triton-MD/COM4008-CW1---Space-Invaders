@@ -1,5 +1,5 @@
 
-"""Creates and spaces the four barriers across the screen."""
+"""Creates and spaces the four barriers (R3)."""
 
 import pygame
 from .barrier import Barrier
@@ -16,4 +16,3 @@ def build_barriers(screen_width, y, count=4):
         barriers.add(Barrier(int(x), y))
 
     return barriers
-
