@@ -1,13 +1,23 @@
-"""Builds and spaces the four barriers (R3).
 
-Positions are computed from the screen width, not hard-coded, so the
-barriers stay evenly spaced if the window size changes.
-"""
+"""Creates and spaces the barriers across the screen."""
+
+import pygame
+import settings
+
+from .barrier import Barrier
 
 
-def build_barriers(screen_width, y, count=4):
-    """Return a pygame.sprite.Group of `count` evenly spaced Barrier objects.
+def build_barriers(screen_width, y, count=settings.BARRIER_COUNT):
+    barriers = pygame.sprite.Group()
 
-    TODO: work out the gap between barriers from screen_width and count.
-    """
-    raise NotImplementedError
+    if count <= 0:
+        return barriers
+
+    barrier_width = settings.BARRIER_WIDTH
+    gap = (screen_width - barrier_width * count) / (count + 1)
+
+    for i in range(count):
+        x = gap + i * (barrier_width + gap)
+        barriers.add(Barrier(int(x), y))
+
+    return barriers
