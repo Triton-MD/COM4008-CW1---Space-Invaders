@@ -11,19 +11,25 @@ Order:
 Callbacks, not reach-ins: this module calls fleet.on_invader_destroyed(invader)
 and player.on_hit(); it does not edit their internals directly.
 """
+import pygame
+from game.fleet.fleet import Fleet
+from game.fleet.invader import Invader
+from game.player.player import Player
 
-
-def resolve(game):
+def resolve(game) ->int:
     """Run every collision check for this frame, in the order above.
 
-    TODO: call the helper functions below in order. Return or apply the
-    score gained this frame.
+    Call the helper functions below in order and return the score gained this frame.
     """
-    pass
+    bullets_vs_barriers((game.player_bullets, game.enemy_bullets), game.barriers) # call this first to utilise the barriers and block bullets
+    score = player_bullets_vs_invaders(game.player_bullets, game.fleet)
+    invader_bullets_vs_player(game.enemy_bullets, game.player)
+    invaders_vs_barriers(game.fleet, game.barriers)
+    
+    return score
 
 
-
-def bullets_vs_barriers(bullet_groups, barriers):
+def bullets_vs_barriers(bullet_groups, barriers) -> None:
     """Handle bullet impacts on the barriers."""
 
     for group in bullet_groups:
@@ -61,16 +67,26 @@ def bullets_vs_barriers(bullet_groups, barriers):
                     break
 
 
-
-def player_bullets_vs_invaders(player_bullets, fleet):
+def player_bullets_vs_invaders(player_bullets: pygame.sprite.Group, fleet: Fleet) -> int:
     """Kill hit invaders, tell the fleet, and return the points scored."""
-    pass
+    
+    hits = pygame.sprite.groupcollide(fleet.invaders, player_bullets, False, True) # sprite.groupcollide(group1, group2, dokill1, dokill2)
+    score = 0
+    for invader in hits:
+        if isinstance(invader, Invader):
+            score += invader.points
+            fleet.on_invader_destroyed(invader)
+    return score
 
-def invader_bullets_vs_player(enemy_bullets, player):
+
+def invader_bullets_vs_player(enemy_bullets: pygame.sprite.Group, player: Player) -> None:
     """If an invader bullet hits the player, call player.on_hit()."""
-    pass
+    
+    if pygame.sprite.spritecollide(player, enemy_bullets, True): # spritecollide(sprite, group, dokill) - dokill applies to group
+        player.on_hit()
 
-def invaders_vs_barriers(fleet, barriers):
+
+def invaders_vs_barriers(fleet, barriers) -> None:
     """Remove barrier sections overlapped by invaders."""
 
     for invader in fleet.invaders:
