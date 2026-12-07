@@ -61,6 +61,6 @@ BARRIER_COUNT = 4
 # --- Projectiles (shared) -----------------------------------------------
 # TODO: player bullet speed, invader bullet speed.
 BULLET_WIDTH = 4
-BULLET_HEIGHT = 12
+BULLET_HEIGHT = 8
 PLAYER_BULLET_SPEED = -500     # px/s (negative = moves up)
 INVADER_BULLET_SPEED = 260     # px/s (positive = moves down)

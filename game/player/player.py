@@ -16,12 +16,12 @@ class Player(pygame.sprite.Sprite):
         invulnerability timer."""
         super().__init__()
         self.lives = lives
-        self.INV_TIME = inv_time
+        self.inv_time = inv_time
         self.cd_timer = 0.0
         self.inv_timer = 0.0
         try:
             self.image = assets.image(sprite_name)
-        except (NotImplementedError, FileNotFoundError, pygame.error):
+        except (NotImplementedError, FileNotFoundError, pygame.error): # fallback to plain surface
             self.image = pygame.Surface((settings.PLAYER_WIDTH, settings.PLAYER_HEIGHT))
             self.image.fill(settings.GREEN)
         self.rect = self.image.get_rect(topleft = (round(settings.PLAYER_START_X),round(settings.PLAYER_START_Y)))
@@ -43,12 +43,19 @@ class Player(pygame.sprite.Sprite):
 
         Edge case to test: a second hit during invulnerability does nothing.
         """
-        pass
+        if self.inv_timer > 0:
+            return
+        self.lives -= 1
+        if not self.is_dead():
+            self.respawn()
 
     def respawn(self) -> None:
         """Return to the centre with a short invulnerability window."""
-        pass
+        self.rect.topleft = (round(settings.PLAYER_START_X),round(settings.PLAYER_START_Y))
+        self.inv_timer = self.inv_time
 
     def is_dead(self) -> bool:
         """Return True when lives have run out."""
-        raise NotImplementedError
+        if self.lives <= 0:
+            return True
+        return False
