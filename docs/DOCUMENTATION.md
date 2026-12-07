@@ -10,7 +10,7 @@ explains how the code fits together.
 
 ## 2. Getting started
 
-- Requirements: Python 3.x, see `requirements.txt`
+- Requirements: Python 3.12, see `requirements.txt`
 - Run: `python main.py` from the project root
 - Test: `pytest`
 <!-- Add controls: which keys move, fire, pause. -->
