@@ -44,6 +44,7 @@ INVADER_POINTS = {0: 10, 1: 20, 2: 30}
 # --- R2: Player ---------------------------------------------------------
 PLAYER_LIVES = 3
 PLAYER_INV_TIME = 3 # seconds
+PLAYER_SHOT_CD = 0.5
 PLAYER_WIDTH = 32
 PLAYER_HEIGHT = 32
 PLAYER_START_X = (SCREEN_WIDTH-PLAYER_WIDTH)/2 # calculate centre coords (spawn point) with regards to plr width
