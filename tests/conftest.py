@@ -24,10 +24,3 @@ def pygame_headless():
     pygame.display.set_mode((1, 1))  # some calls (convert_alpha) need a display
     yield
     pygame.quit()
-
-
-# TODO: add shared fixtures here, for example a seeded rng:
-# @pytest.fixture
-# def rng():
-#     import random
-#     return random.Random(42)

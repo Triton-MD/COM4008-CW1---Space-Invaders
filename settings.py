@@ -8,26 +8,26 @@ The values below are starting points; tune them as you build and record why on
 the wiki if a value is a design decision (for example the speed-up curve).
 """
 
-# --- Window -------------------------------------------------------------
+# Window 
 SCREEN_WIDTH = 800
 SCREEN_HEIGHT = 600
 FPS = 60                      # clock.tick(FPS); dt = ms_since_last_frame / 1000
 TITLE = "Space Defenders"     # use your own game name, not the arcade original
 
-# --- Colours (R, G, B) --------------------------------------------------
+# (R, G, B) 
 BLACK = (0, 0, 0)
 WHITE = (255, 255, 255)
 GREEN = (0, 255, 0)
 RED = (255, 0, 0)
 
-# --- Game flow and HUD (shared) ------------------------------------------
+# Game flow and HUD (shared) 
 RESPAWN_DELAY = 1.5           # seconds the game pauses after the player is hit
 HUD_FONT = None               # None = pygame default font, or a .ttf name
 HUD_FONT_SIZE = 28
 HUD_TITLE_SIZE = 64
 HUD_MARGIN = 10               # px gap between HUD text and the screen edge
 
-# --- R1: Invader fleet --------------------------------------------------
+# R1: Invader fleet 
 FLEET_ROWS = 5
 FLEET_COLS = 11
 FLEET_LAYOUT = [2, 1, 1, 0, 0] # row index -> invader kind
@@ -47,18 +47,26 @@ INVADER_BULLET_MAX = 3 # most invader bullets on screen at once
 INVADER_POINTS = {0: 10, 1: 20, 2: 30}
 INVADER_LANDING_Y = SCREEN_HEIGHT - 70 # invaders reaching this y = game over
 
-# --- R2: Player ---------------------------------------------------------
+# R2: Player 
 PLAYER_LIVES = 3
-# TODO (R2): player speed, shot cooldown (seconds), max player bullets,
-# respawn delay, invulnerability time.
+PLAYER_INV_TIME = 3 # seconds
+PLAYER_SHOT_CD = 0.5
+PLAYER_WIDTH = 32
+PLAYER_HEIGHT = 32
+PLAYER_START_X = (SCREEN_WIDTH-PLAYER_WIDTH)/2 # calculate centre coords (spawn point) with regards to plr width
+OFFSET_FROM_BOTTOM = 5 # bottom plr sprite edge and screen edge gap
+PLAYER_START_Y = (SCREEN_HEIGHT-PLAYER_HEIGHT)-OFFSET_FROM_BOTTOM
+PLAYER_SPEED = 150 # px/s
 
-# --- R3: Barriers -------------------------------------------------------
+# R3: Barriers 
 BARRIER_COUNT = 4
-# TODO (R3): barrier size, vertical position, block/bite size.
+BARRIER_WIDTH = 32
+BARRIER_HEIGHT = 32
+BARRIER_Y = SCREEN_HEIGHT - 120
+BARRIER_BITE_SIZE = 4
 
-# --- Projectiles (shared) -----------------------------------------------
-# TODO: player bullet speed, invader bullet speed.
+# Projectiles (shared) 
 BULLET_WIDTH = 4
-BULLET_HEIGHT = 12
+BULLET_HEIGHT = 8
 PLAYER_BULLET_SPEED = -500     # px/s (negative = moves up)
 INVADER_BULLET_SPEED = 260     # px/s (positive = moves down)

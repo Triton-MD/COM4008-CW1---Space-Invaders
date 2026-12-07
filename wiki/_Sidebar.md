@@ -8,7 +8,5 @@
   - [R3 Barriers](Design-R3-Barriers)
 - [Testing](Testing)
 - [Integration](Integration)
-- [Coding standards](Coding-Standards)
 - [Dev log](Dev-Log)
 - [AI use](AI-Use)
-- [Retrospective](Retrospective)

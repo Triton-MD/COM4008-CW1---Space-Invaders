@@ -1,1 +1,5 @@
-"""R3 Barriers. Owned by the R3 team member only."""
+
+"""R3 - Handles the four destructible barriers."""
+
+from .barrier import Barrier
+from .barrier_row import build_barriers

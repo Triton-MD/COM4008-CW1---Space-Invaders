@@ -1,43 +1,68 @@
-"""One barrier: its surface, mask and erosion on hit (R3).
 
-Key design decision (document the options on the wiki):
-- Block grid: a 2D grid of small blocks; a hit removes nearby blocks.
-- Pixel erosion: own Surface + pygame.mask.Mask; draw a transparent "bite"
-  at the impact point and rebuild the mask.
-- Health states: swap between damage images (weakest option).
-
-Remember the coordinate transform: screen coordinates -> barrier-local.
-"""
+"""A destructible barrier for R3."""
 
 import pygame
+import settings
 
 
 class Barrier(pygame.sprite.Sprite):
-    """A single destructible barrier."""
 
     def __init__(self, x, y):
-        """TODO: build the image/surface (or block grid), rect and mask."""
         super().__init__()
 
-    def hit(self, point, from_above):
-        """Erode the barrier at a screen-space point.
+        self.image = pygame.Surface(
+            (settings.BARRIER_WIDTH, settings.BARRIER_HEIGHT),
+            pygame.SRCALPHA
+        )
+        self.image.fill(settings.GREEN)
 
-        from_above: True for invader bullets, False for player bullets, so the
-        bite shape can be directional.
-        """
-        pass
+        self.rect = self.image.get_rect()
+        self.rect.topleft = (x, y)
+
+        self.mask = pygame.mask.from_surface(self.image)
+
+    def hit(self, point, from_above):
+        if not self.is_solid_at(point):
+            return
+
+        x = int(point[0] - self.rect.x)
+        y = int(point[1] - self.rect.y)
+
+        radius = settings.BARRIER_BITE_SIZE
+
+        pygame.draw.circle(self.image, (0, 0, 0, 0), (x, y), radius)
+
+        if from_above:
+            y += 2
+        else:
+            y -= 2
+
+        pygame.draw.circle(
+            self.image, (0, 0, 0, 0), (x, y), max(1, radius - 1)
+        )
+
+        self.mask = pygame.mask.from_surface(self.image)
 
     def is_solid_at(self, point):
-        """Return True if there is barrier left at this screen-space point.
+        if not self.rect.collidepoint(point):
+            return False
 
-        A bullet over an already destroyed gap should pass through.
-        """
-        raise NotImplementedError
+        x = int(point[0] - self.rect.x)
+        y = int(point[1] - self.rect.y)
+
+        return bool(self.mask.get_at((x, y)))
 
     def erase_overlap(self, rect):
-        """Erase the parts of the barrier an invader overlaps."""
-        pass
+        overlap = self.rect.clip(rect)
+
+        if overlap.width == 0 or overlap.height == 0:
+            return
+
+        overlap.x -= self.rect.x
+        overlap.y -= self.rect.y
+
+        self.image.fill((0, 0, 0, 0), overlap)
+        self.mask = pygame.mask.from_surface(self.image)
 
     def is_destroyed(self):
-        """Return True when nothing of the barrier is left."""
-        raise NotImplementedError
+        return self.mask.count() == 0

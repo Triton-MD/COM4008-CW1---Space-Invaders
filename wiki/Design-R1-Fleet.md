@@ -1,6 +1,6 @@
 # Design: R1 Invader fleet
 
-**Owner:** Stefan ·  **Code:** `game/fleet/`  
+**Owner:** Stefan ·  **Code:** `game/fleet/`  ·  **Tests:** `tests/test_fleet/`
 
 ## Requirement
 The full invaders array should include the three types of aliens. These should move from side to side, and fire at the player at random. Their speed of movement should increase as the invaders are reduced in number (from being shot).
@@ -60,3 +60,29 @@ Every wave is the same in difficuly, meaning that it can easily get repetitive
 Collisions are achieved using rectablges and not using pixel masts, this means that a bullet can clip a see through corner and it would still count as a hit
 Invaders fire at random rather than iming at the player
 Only tested at 800 x 600 
+
+## Resources used
+
+Sprites, Groups, Collisions:
+https://www.pygame.org/docs/ref/sprite.html : Sprite, Group, groupcollide, spritecolide, kill()
+https://www.pygame.org/docs/ref/rect.html : Rect positions are normally whole numbers, this is the reason the fleet keeps a float offset
+
+Game loop and dt:
+https://gameprogrammingpatterns.com/game-loop.html : Variable time step and why speed x dt maintains the same movement for the fleet despite hardware used
+https://www.pygame.org/docs/ref/time.html : Clocl,tick() returns the milliseconds used to worko out dt
+
+Game states:
+https://gameprogrammingpatterns.com/state.html : finite state machines and allowed transitions
+https://docs.python.org/3/library/enum.html : the "State" enum
+
+Callbacks (on_invader_destroyed, player.on_hit):
+https://gameprogrammingpatterns.com/observer.html : notifies another object instead of changing its incides directly
+
+Seeded Randomness:
+https://docs.python.org/3/library/random.html : random,Random(seed) gives the same sequence every run
+
+Testing (conftest.py, fixtures, headless):
+https://docs.pytest.org/en/stable/how-to/fixtures.html : the "fleet" fixture and the session fixture in conftest
+
+Assets (assets.py):
+https://docs.python.org/3/library/pathlib.html : "Path" and "rglob()" for finding files in the subfolders of the project

@@ -13,6 +13,8 @@ COM4008 CW1: a Space Invaders-style game in Python and pygame.
 ## Install
 
 ```
+py -3.12 -m venv .venv
+.\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 ```
 

@@ -13,31 +13,36 @@ Agreed interface:
 import pygame
 
 import settings
+from game import assets
 
 
 class Bullet(pygame.sprite.Sprite):
     """Base class for every projectile in the game."""
 
-    def __init__(self, x, y, velocity, owner):
-        """Create a bullet centred on x, with its top at y.
+    def __init__(self, x: float, y: float, velocity: int, owner: str,
+                 sprite_name: str = "bullet"):
+        """Create a bullet at (x, y) moving at velocity px/s, fired by owner.
 
         velocity: pixels per second (negative = up, positive = down).
         owner: "player" or "invader".
         """
         # sets up the pygame Sprite part of the object
         super().__init__()
-        # A plain white rectangle for the bullet
-        self.image = pygame.Surface((settings.BULLET_WIDTH,
-                                     settings.BULLET_HEIGHT))
-        self.image.fill(settings.WHITE)
-        self.rect = self.image.get_rect(midtop=(round(x), round(y)))
+        # use the bullet sprite, or a plain white rectangle if it's missing
+        try:
+            self.image = assets.image(sprite_name)
+        except (NotImplementedError, FileNotFoundError, pygame.error):
+            self.image = pygame.Surface((settings.BULLET_WIDTH,
+                                         settings.BULLET_HEIGHT))
+            self.image.fill(settings.WHITE)
+        self.rect = self.image.get_rect(center=(round(x), round(y)))
         # rect.y is a whole number, so keep the exact position as a float
         self.y = float(self.rect.y)
-        # remembers the speed and who fired the projectiles
+        # remembers the speed and who fired the projectile
         self.velocity = velocity
         self.owner = owner
 
-    def update(self, dt):
+    def update(self, dt: float) -> None:
         """Move by velocity * dt; remove self with kill() once off screen."""
         # moves up or down by speed x time since the last frame
         self.y += self.velocity * dt
@@ -50,7 +55,7 @@ class Bullet(pygame.sprite.Sprite):
 class PlayerBullet(Bullet):
     """A bullet fired upwards by the player (R2)."""
 
-    def __init__(self, x, y):
+    def __init__(self, x: float, y: float):
         # player bullets move up
         super().__init__(x, y, settings.PLAYER_BULLET_SPEED, "player")
 
@@ -58,6 +63,6 @@ class PlayerBullet(Bullet):
 class InvaderBullet(Bullet):
     """A bullet fired downwards by an invader (R1)."""
 
-    def __init__(self, x, y):
+    def __init__(self, x: float, y: float):
         # invader bullets move down
         super().__init__(x, y, settings.INVADER_BULLET_SPEED, "invader")
