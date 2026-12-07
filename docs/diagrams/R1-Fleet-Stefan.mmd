@@ -1,0 +1,71 @@
+classDiagram
+    direction LR
+    class Sprite["pygame.sprite.Sprite"]
+    class Game {
+        +Fleet fleet
+        +Group enemy_bullets
+        +Group player_bullets
+        +Random rng
+        +int score
+        +int wave
+        +State state
+        +run()
+        +handle_events()
+        +update(dt)
+        +next_wave()
+        +draw()
+    }
+    class Fleet {
+        +Random rng
+        +Group invaders
+        +list grid
+        +int start_total
+        +int direction
+        +float offset_x
+        +float offset_y
+        +float fire_timer
+        +float anim_timer
+        +alive_count() int
+        +current_speed() float
+        +shooters() list
+        +living_bounds() tuple
+        +reached_bottom(y_limit) bool
+        +update(dt, enemy_bullets)
+        +on_invader_destroyed(invader)
+        +draw(surface)
+        -_move(dt)
+        -_bounce()
+        -_animate(dt)
+        -_next_fire_delay() float
+        -_try_fire(dt, enemy_bullets)
+    }
+    class Invader {
+        +int kind
+        +int row
+        +int col
+        +int points
+        +list frames
+        +int frame_index
+        +Surface image
+        +Rect rect
+        +float home_x
+        +float home_y
+        +place(offset_x, offset_y)
+        +animate()
+    }
+    class Bullet {
+        +Surface image
+        +Rect rect
+        +float y
+        +float velocity
+        +str owner
+        +update(dt)
+    }
+    class InvaderBullet
+    Game "1" *-- "1" Fleet
+    Fleet "1" *-- "0..55" Invader
+    Fleet ..> InvaderBullet : creates
+    Game "1" o-- "0..3" InvaderBullet : enemy_bullets
+    Sprite <|-- Invader
+    Sprite <|-- Bullet
+    Bullet <|-- InvaderBullet

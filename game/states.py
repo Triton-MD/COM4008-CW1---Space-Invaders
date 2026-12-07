@@ -15,14 +15,26 @@ class State(Enum):
 
     MENU = auto()
     PLAYING = auto()
+    PAUSED = auto()
     RESPAWNING = auto()
     GAME_OVER = auto()
 
 
-# TODO: decide which transitions are allowed, for example
-#   MENU -> PLAYING          (press start)
-#   PLAYING -> RESPAWNING    (player hit, lives left)
-#   RESPAWNING -> PLAYING    (respawn timer finished)
-#   PLAYING -> GAME_OVER     (lives == 0, or invaders reach the player row)
-#   GAME_OVER -> MENU
-# You could keep a dict of allowed transitions here and test it.
+# which states each state is allowed to move to
+TRANSITIONS = {
+    State.MENU: {State.PLAYING}, # press Enter to start
+    State.PLAYING: {State.PAUSED, # press P
+                    State.RESPAWNING, # hit, lives left
+                    State.GAME_OVER}, # no lives / invaders land
+    State.PAUSED: {State.PLAYING, # press P again
+                   State.MENU}, # press Esc
+    State.RESPAWNING: {State.PLAYING, # respawn timer finished
+                       State.GAME_OVER},
+    State.GAME_OVER: {State.MENU}, # press Enter
+}
+
+
+def can_change(current: State, new: State) -> bool:
+    """Return True if the game may move from current to new."""
+    # looks up the allowed targets; an unknown state allows nothing
+    return new in TRANSITIONS.get(current, set())

@@ -16,10 +16,19 @@ and player.on_hit(); it does not edit their internals directly.
 def resolve(game):
     """Run every collision check for this frame, in the order above.
 
-    TODO: call the helper functions below in order. Return or apply the
-    score gained this frame.
+    Returns the points scored this frame; Game adds them to the score.
     """
-    pass
+    # 1. barriers first, this way bullet stopped by a barrier can't hit anything else
+    bullets_vs_barriers([game.player_bullets, game.enemy_bullets],
+                        game.barriers)
+    # 2. player bullets vs invaders ("or 0" while R2's version is a stub)
+    points = player_bullets_vs_invaders(game.player_bullets, game.fleet) or 0
+    # 3. invader bullets vs player (skipped until there is a player)
+    if game.player is not None:
+        invader_bullets_vs_player(game.enemy_bullets, game.player)
+    # 4. invaders erase any barrier they overlap
+    invaders_vs_barriers(game.fleet, game.barriers)
+    return points
 
 
 def bullets_vs_barriers(bullet_groups, barriers):

@@ -9,8 +9,9 @@ Asset names are lowercase with underscores and a frame number:
 """
 
 from pathlib import Path
+import pygame
 
-# Project root / assets, worked out from this file's location so it works
+# project root / assets, worked out from this file's location so it works
 # no matter where Python is started from.
 ASSETS_DIR = Path(__file__).resolve().parent.parent / "assets"
 IMAGES_DIR = ASSETS_DIR / "images"
@@ -27,11 +28,30 @@ def image(name):
     raise NotImplementedError
 
 
+_sound_cache = {} # name -> loaded Sound
+_font_cache = {} # (name, size) -> loaded Font
+
+
 def sound(name):
     """Return the pygame Sound for the named sound, loading it on first use."""
-    raise NotImplementedError
+    if name not in _sound_cache:
+        # accept .wav or .ogg files anywhere under assets/sounds/
+        matches = (list(SOUNDS_DIR.rglob(f"{name}.wav"))
+                   + list(SOUNDS_DIR.rglob(f"{name}.ogg")))
+        if not matches:
+            raise FileNotFoundError(f"No sound called {name}")
+        _sound_cache[name] = pygame.mixer.Sound(str(matches[0]))
+    return _sound_cache[name]
 
 
 def font(name, size):
     """Return a pygame Font of the given size (fall back to the default font)."""
-    raise NotImplementedError
+    key = (name, size)
+    if key not in _font_cache:
+        # looks for assets/fonts/<name>.ttf; None or a missing file means pygame's built-in default font will be used
+        path = FONTS_DIR / f"{name}.ttf" if name else None
+        if path is not None and path.exists():
+            _font_cache[key] = pygame.font.Font(str(path), size)
+        else:
+            _font_cache[key] = pygame.font.Font(None, size)
+    return _font_cache[key]

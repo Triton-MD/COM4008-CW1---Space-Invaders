@@ -9,14 +9,16 @@ so tests can import the game without opening a window.
 
 # Full-path imports (game.game) work the same here and in tests/, as long as
 # you always run from the project root.
+import sys
+
 from game.game import Game
 
 
 def main():
     """Create the Game and run it until the player quits."""
-    # TODO: optionally read command-line flags here (for example --debug to
-    # draw hitboxes and show FPS / invader count / fleet speed).
-    game = Game()
+    # "python main.py --debug" shows FPS, invader count and fleet speed
+    debug = "--debug" in sys.argv
+    game = Game(debug=debug)
     game.run()
 
 

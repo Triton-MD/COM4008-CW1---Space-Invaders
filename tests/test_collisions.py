@@ -16,3 +16,22 @@ def test_module_imports():
 # TODO normal:   bullets vs barriers is checked before bullets vs invaders
 # TODO boundary: a bullet clipping the corner of an invader
 # TODO failure:  two bullets hitting the same invader in one frame score once
+
+
+def test_resolve_returns_zero_with_no_hits():
+    import random
+    from types import SimpleNamespace
+
+    import pygame
+
+    from game import collisions
+    from game.fleet.fleet import Fleet
+
+    game = SimpleNamespace(
+        player_bullets=pygame.sprite.Group(),
+        enemy_bullets=pygame.sprite.Group(),
+        barriers=pygame.sprite.Group(),
+        fleet=Fleet(rng=random.Random(1)),
+        player=None,
+    )
+    assert collisions.resolve(game) == 0
