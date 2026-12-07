@@ -1,4 +1,5 @@
-# Dev log
+# Dev log - In case of no commits for long term
+
 ## 16 Nov – 7 Dec
 
 ### Stefan (R1 Invader fleet)
