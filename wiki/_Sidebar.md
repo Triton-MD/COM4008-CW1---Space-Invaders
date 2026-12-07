@@ -1,4 +1,4 @@
-**Space Defenders wiki**
+**Space Invaders wiki**
 
 - [Home](Home)
 - [Requirements traceability](Requirements-Traceability)

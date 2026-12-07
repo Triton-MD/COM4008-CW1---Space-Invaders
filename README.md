@@ -1,4 +1,4 @@
-# Space Defenders
+# Space Invaders
 
 COM4008 CW1: a Space Invaders-style game in Python and pygame.
 

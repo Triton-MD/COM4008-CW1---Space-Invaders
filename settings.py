@@ -12,7 +12,7 @@ the wiki if a value is a design decision (for example the speed-up curve).
 SCREEN_WIDTH = 800
 SCREEN_HEIGHT = 600
 FPS = 60                      # clock.tick(FPS); dt = ms_since_last_frame / 1000
-TITLE = "Space Defenders"     # use your own game name, not the arcade original
+TITLE = "Space Invaders"      # window and menu title
 
 # (R, G, B) 
 BLACK = (0, 0, 0)
