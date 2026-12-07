@@ -16,6 +16,6 @@ pytest -v
 
 | Bug                                     | Test type?    | Fixed? |
 |-----------------------------------------|---------------|--------|
-| One bullet could kill 2 invaders        | Atuomated     | Yes    |
+| One bullet could kill 2 invaders        | Automated     | Yes    |
 | Test failed due to bullet being stub    | Automated     | Yes    |
-| Integration tests broke when menu added | Atuomated     | Yes    |
+| Integration tests broke when menu added | Automated     | Yes    |
