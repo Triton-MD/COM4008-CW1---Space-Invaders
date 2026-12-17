@@ -21,7 +21,10 @@ FONTS_DIR = ASSETS_DIR / "fonts"
 _image_cache: dict[str,pygame.Surface] = {} 
 
 def image(name:str) -> pygame.Surface:
-    """Return the pygame Surface for the named image, loading it on first use into cache. On further uses returns from cache, which prevents duplicates.
+    """Return the pygame Surface for the named image, loading it on first use.
+
+    TODO: search IMAGES_DIR for f"{name}.png", load with
+    pygame.image.load(...).convert_alpha(), cache it in a dict.
     """
     if name in _image_cache:
         return _image_cache[name]
