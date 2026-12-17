@@ -11,10 +11,17 @@ COM4008 CW1: a Space Invaders-style game in Python and pygame.
 | Yousaf | R3 Barriers      | `game/barriers/` |
 
 ## Install
+### Cmd
+```
+python -3.12 -m venv .venv
+.\.venv\Scripts\activate.bat 
+pip install -r requirements.txt
+```
 
+### (Git) Bash
 ```
 py -3.12 -m venv .venv
-.\.venv\Scripts\Activate.ps1
+source ./.venv/Scripts/activate
 pip install -r requirements.txt
 ```
 
